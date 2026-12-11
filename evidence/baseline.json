@@ -1,0 +1,127 @@
+{
+  "sample": 19,
+  "set": 2,
+  "recordCount": 80,
+  "layoutSha256": "60843ab4253085cbbb603da87b420416fe4dbfcb7802f8cb38f4457853030117",
+  "exposure": 0.88,
+  "mainLight": {
+    "color": "#92b6f3",
+    "position": {
+      "x": 363,
+      "y": 22,
+      "z": 267
+    },
+    "target": {
+      "x": 228,
+      "y": 324,
+      "z": 51
+    },
+    "intensity": 55,
+    "angle": 41,
+    "distance": 870,
+    "penumbra": 0.77
+  },
+  "sky": {
+    "enabled": true,
+    "color": "#a8b5cb",
+    "groundColor": "#594c46",
+    "intensity": 0.45,
+    "environmentIntensity": 0.2
+  },
+  "camera": {
+    "interior": {
+      "eye": [
+        4.42,
+        1.49,
+        4.4
+      ],
+      "target": [
+        2.32,
+        1.39,
+        0.83
+      ],
+      "fov": 55
+    },
+    "textiles": {
+      "eye": [
+        3.9399999999999995,
+        3.77,
+        4.659999999999999
+      ],
+      "target": [
+        2.63,
+        0.04,
+        1.9199999999999997
+      ],
+      "fov": 52
+    }
+  },
+  "imageSize": [
+    1440,
+    785
+  ],
+  "rois": [
+    {
+      "name": "tabletop",
+      "normalizedBox": [
+        0.58,
+        0.9,
+        0.64,
+        0.925
+      ],
+      "moonOnMedianYprime8": 74.47,
+      "moonOffMedianYprime8": 25.91
+    },
+    {
+      "name": "sofa",
+      "normalizedBox": [
+        0.62,
+        0.735,
+        0.7,
+        0.76
+      ],
+      "moonOnMedianYprime8": 31.05,
+      "moonOffMedianYprime8": 30.28
+    },
+    {
+      "name": "window",
+      "normalizedBox": [
+        0.664,
+        0.33,
+        0.707,
+        0.42
+      ],
+      "moonOnMedianYprime8": 45.97,
+      "moonOffMedianYprime8": 46.12
+    },
+    {
+      "name": "archive_wall",
+      "normalizedBox": [
+        0.302,
+        0.172,
+        0.355,
+        0.22
+      ],
+      "moonOnMedianYprime8": 21.65,
+      "moonOffMedianYprime8": 21.65
+    }
+  ],
+  "imageSha256": {
+    "floor.jpg": "2dc511245fd1d7a2863f8d30b8da13964d81e966466e9dcc4f9fc15e4c628038",
+    "moon-off.jpg": "f523d894753567162697a01133322b819e0be42770422a3ac795bc9b41b03d54",
+    "moon-on.jpg": "d8c258e04f973d4dc8c7f9f5eec284f3d20c72ebf46f84ef9cc4041b56ec792f"
+  },
+  "deployedSourceSha256": {
+    "showroom-lighting.js": "9a6a4c54bfccb7ffad3af564e037a24931d9a6690e4d52acae32d842b39650bd",
+    "showroom-room-bounce.mjs": "2038ca66a9cbe8435ff349ddf0e8a631a1e98dcad39801ffd4b562f5054ef018",
+    "showroom-ao.js": "d67ed830cf99c2bd1d5cb8b92695ac42d43ff83a9d0b6fbcd9e9b27134ccea96",
+    "blackbox-lights.mjs": "af54dd23aa6cfa97798de4f0753149dcf605738b537c05af3ca89fec9e7fe77d",
+    "blackbox-cosmos.mjs": "51ffb11a5fc561b028a40ff1451d1e936b9b074b7a8fd805dd2e13870a6c0ba0",
+    "night-reading-render.mjs": "102a8cd77cdf5f654123faa19e84c8beebb95fd0f84cc076ac01fcb2e52757ba",
+    "blackbox-experience.mjs": "d1ac32f8996496cfdde8d12747f9f5724d030d44441a6596e3ee4e1308cb39a0",
+    "blackbox-config.mjs": "fe7cc7d2b312cd74b3c9fc4e8967b6fa65e1700882c9725df6f2e39e48eaac87",
+    "showroom.js": "a27f6583ed4cd9fd29ca0b1b943fe94a1ed36fbe89469e7864dc55dd7108597e"
+  },
+  "rendererRevision": "r186",
+  "mainLightPositionUnits": "centimetres, Z-up"
+}
