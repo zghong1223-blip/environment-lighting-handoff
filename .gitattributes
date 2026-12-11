@@ -1,0 +1,3 @@
+/scene/** -text
+*.glb binary
+*.png binary

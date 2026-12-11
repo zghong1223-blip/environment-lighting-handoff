@@ -1,0 +1,174 @@
+.placement-dock {
+  --placement-bg: #26342e;
+  --placement-edge: #51685b;
+  --placement-text: #edf2ed;
+  --placement-muted: #c5d1c9;
+  --placement-active: #b9d8a1;
+  position: absolute;
+  inset: auto 14px 14px;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--placement-text);
+  pointer-events: none;
+  container-type: inline-size;
+}
+
+#placementTools,
+#placementProperties {
+  pointer-events: auto;
+  border: 1px solid var(--placement-edge);
+  border-radius: 8px;
+  background: var(--placement-bg);
+  box-shadow: 0 3px 14px #13251c33;
+}
+
+#placementTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 4px;
+}
+
+#placementTools button, .placement-actions button {
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--placement-edge);
+  border-radius: 4px;
+  color: inherit;
+  background: #35473e;
+  white-space: nowrap;
+}
+
+#placementTools button:hover:not(:disabled), .placement-actions button:hover:not(:disabled) { background: #425d4e; }
+
+#placementTools button[aria-pressed="true"] {
+  background: var(--placement-active);
+  border-color: var(--placement-active);
+  color: #17291c;
+  font-weight: 650;
+}
+
+#placementTools kbd {
+  margin-left: 3px;
+  font: 11px/1.2 ui-monospace, monospace;
+  opacity: .8;
+}
+
+#placementProperties {
+  flex: 0 1 228px;
+  min-width: 0;
+  margin-left: auto;
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+#placementSelection {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.placement-readout, .placement-inputs label {
+  display: grid;
+  gap: 3px;
+  color: var(--placement-muted);
+  font-size: 11px;
+}
+
+.placement-readout output {
+  color: var(--placement-text);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.placement-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.placement-inputs input {
+  width: 100%;
+  padding: 5px 6px;
+  border-color: var(--placement-edge);
+  color: var(--placement-text);
+  background: #19251f;
+}
+
+.placement-inputs input:disabled { opacity: .6; }
+
+.placement-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.placement-actions button { font-size: 11px; min-height: 28px; }
+
+.placement-dock :focus-visible {
+  outline: 2px solid var(--placement-active);
+  outline-offset: 1px;
+}
+
+#placementFeedback {
+  margin: 0;
+  color: #f3d18f;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+#placementFeedback:empty,
+#placementTools[hidden],
+#placementProperties[hidden],
+:is(.qr-workspace, .editor-scene-preview, .showroom-view-only, .blackbox-phone-viewport, [data-furniture-mode="observe"]) .placement-dock {
+  display: none;
+}
+
+.stage-wrap:has(#placementTools:not([hidden])) #sceneReviewCount { bottom: 64px; }
+.stage-wrap:has(#placementProperties:not([hidden])) #furnitureActions > .action-row { display: none; }
+#placementRemove { color: #ffd2bc; }
+#placementConfirm { background: #bad7a4; color: #17291c; }
+#placementConfirm:hover:not(:disabled) { background: #d2e6c5; }
+
+@container (max-width: 590px) {
+  #placementTools kbd { display: none; }
+}
+
+@container (max-width: 425px) {
+  #placementProperties {
+    position: absolute;
+    right: 0;
+    bottom: 48px;
+    width: min(210px, 76cqi);
+    max-height: 40dvh;
+    overflow: auto;
+    gap: 5px;
+    padding: 8px;
+  }
+
+  #placementTools button { font-size: 11px; padding-inline: 5px; }
+}
+
+@media (max-width: 800px) {
+  .placement-dock { inset: auto 7px 7px; }
+  .stage-wrap:has(#placementTools:not([hidden])) #sceneReviewCount { left: 7px; bottom: 54px; }
+}
+
+@media (max-width: 520px) {
+  html:not(.editor-scene-preview) body:not(.qr-workspace, .showroom-view-only, .set-preview-embedded) main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(320px, 60dvh) minmax(320px, 55dvh);
+    height: auto;
+  }
+
+  html:not(.editor-scene-preview) body:not(.qr-workspace, .showroom-view-only, .set-preview-embedded) .stage-wrap { grid-row: 1; }
+  html:not(.editor-scene-preview) body:not(.qr-workspace, .showroom-view-only, .set-preview-embedded) .library { grid-row: 2; }
+}

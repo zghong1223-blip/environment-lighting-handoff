@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>森盒 · 样板间</title><link rel="stylesheet" href="scene.css"><link rel="stylesheet" href="showroom.css"><link rel="stylesheet" href="showroom-catalog.css"><script type="importmap">{"imports":{"three":"/vendor/three.module.js","three/addons/":"/vendor/addons/"}}</script><link rel="stylesheet" href="theme-card-backgrounds.css"><link rel="stylesheet" href="blackbox.css"><link rel="stylesheet" href="furniture-mode.css"><link rel="stylesheet" href="quick-review.css"><link rel="stylesheet" href="showroom-placement-tools.css"><script src="lan-uuid.js"></script></head><body>
+<header><div><a id="back" href="./?theme=1">← 主题详情</a><h1 id="title">样板间查看</h1></div><div class="actions"><span id="saveStatus" role="status">正在读取户型…</span><button type="button" id="retryRoomLoad" hidden>重新加载</button><button id="undo" disabled>撤销</button><button id="export">导出布局</button><button id="save">保存布局</button></div></header>
+<main><aside class="library">
+<section id="qrQueuePane" aria-label="待审核队列" hidden>
+<div class="qr-heading"><h2>待审核队列</h2><span id="qrProgress"></span></div>
+<div id="qrQueue"></div><p id="qrEmpty" hidden></p></section>
+<section class="house-panel"><div class="house-panel-heading"><span>户型预览</span><span class="house-subtitle">HOUSE</span></div><div class="house-panel-main"><div id="houseThumb"></div><div class="house-panel-controls"><button id="chooseHouse" class="house-choice">选择户型</button><button id="syncHouse">同步户型最新调整</button><a class="edit-house" href="/house-demo/" target="_blank">打开《户型》预览 ↗</a></div></div></section>
+<section class="catalog-panel" aria-label="家具分类图鉴"><div class="catalog-heading"><div id="catalogDomains" class="catalog-domains" role="tablist" aria-label="一级功能"><button type="button" role="tab" data-domain="scenery" aria-selected="true">造景</button><button type="button" role="tab" data-domain="renovation" aria-selected="false">装修</button><button type="button" role="tab" data-domain="theme" aria-selected="false">主题</button><button type="button" role="tab" data-domain="modules" aria-selected="false">模块</button></div><button id="refreshCatalog" aria-label="刷新图鉴" title="重新读取共享表格">↻</button></div>
+<div class="category-strip"><button id="categoryPrev" aria-label="向前查看分类">‹</button><div id="categoryTabs" class="category-tabs" aria-label="二级分类"></div><button id="categoryNext" aria-label="向后查看分类">›</button></div>
+<div id="subcategoryTabs" class="subcategory-tabs" aria-label="三级分类" hidden></div><div id="leafTabs" class="leaf-tabs" aria-label="四级分类" hidden></div>
+<div class="catalog-meta"><span id="catalogCount">载入小物…</span><span id="catalogHint">选取小物，点击场景摆放</span></div>
+<div id="assetViewport"><div id="assets"></div><div id="catalogEmpty" hidden></div></div>
+<div class="catalog-bottom"><label class="catalog-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="search" type="search" aria-label="搜索小物" placeholder="搜索名称、标签" autocomplete="off"><button id="clearSearch" type="button" aria-label="清除搜索" hidden>×</button></label><button type="button" id="pendingOnly" class="catalog-review-filter" aria-label="只看待审核" aria-pressed="false" title="只看待审核">待审核</button><div class="catalog-pager"><button id="pagePrev" aria-label="上一页">‹</button><span id="pageNumber">0 / 0</span><button id="pageNext" aria-label="下一页">›</button></div></div>
+</section></aside>
+<section class="stage-wrap"><div class="viewbar"><button type="button" id="quickReviewOpen" disabled>快速入库</button><button id="allView" class="active">全景</button><button id="topView">俯视</button><button id="focus">看选中</button><button type="button" id="exportPhoto" title="按当前视角导出长边 4096 像素的 PNG">导出高清图</button><button id="blackboxDesign" hidden>光环境</button><button id="blackboxPhonePreview" hidden>手机体验</button><button id="blackboxShellEdit" hidden>光轮 / 外壳操作</button><button id="toggleExterior" aria-pressed="false" title="只查看室内空间，保留室外布置">隐藏外景</button><label>楼层<select id="level"><option value="all">全部楼层</option></select></label><label id="paintingOptions" hidden>画作摆放<select id="paintingChoice"><option value="auto">自动识别</option><option value="wall">竖挂墙面</option><option value="flat">画面朝上平放</option><option value="lean">斜靠交界处</option></select></label><label id="roofOptions" hidden>摆放面 <select id="roofChoice" aria-label="摆放面"></select></label><button id="cancel" hidden>取消放置</button><span id="cornerPlacementHint" role="status" hidden></span><span class="orbit-help" style="font-size:12px;color:#496049;padding:5px 8px;background:#ffffffc9;border-radius:6px">Shift 点选多件 · 拖动空白处旋转 · 右键平移 · 滚轮缩放</span></div><div id="stage" aria-label="户型样板间 3D 场景"></div><div id="qrTools" role="toolbar" aria-label="资产变换工具" hidden>
+<button type="button" data-review-mode="translate" aria-pressed="false">移动 <kbd>W</kbd></button>
+<button type="button" data-review-mode="rotate" aria-pressed="false">旋转 <kbd>E</kbd></button>
+<button type="button" data-review-mode="scale" aria-pressed="true">缩放 <kbd>R</kbd></button>
+<button type="button" id="qrFocus">聚焦 <kbd>F</kbd></button></div>
+<div class="placement-dock">
+  <div id="placementTools" role="toolbar" aria-label="摆放工具" hidden>
+    <button type="button" data-placement-tool="move" aria-pressed="false" aria-keyshortcuts="W" title="移动 (W)" disabled>移动 <kbd aria-hidden="true">W</kbd></button>
+    <button type="button" data-placement-tool="rotate" aria-pressed="false" aria-keyshortcuts="E" title="旋转 (E)" disabled>旋转 <kbd aria-hidden="true">E</kbd></button>
+    <button type="button" data-placement-tool="scale" aria-pressed="false" aria-keyshortcuts="R" title="缩放 (R)" disabled>缩放 <kbd aria-hidden="true">R</kbd></button>
+    <button type="button" data-placement-tool="focus" aria-keyshortcuts="F" title="聚焦选中 (F)" disabled>聚焦 <kbd aria-hidden="true">F</kbd></button>
+    <button type="button" data-placement-tool="undo" aria-keyshortcuts="Control+Z Meta+Z" title="撤销 (Ctrl+Z)" disabled>撤销 <kbd aria-hidden="true">Ctrl Z</kbd></button>
+  </div>
+  <section id="placementProperties" aria-labelledby="placementSelection" hidden>
+    <h2 id="placementSelection">摆放属性</h2>
+    <div class="placement-readout"><span>位置 X / Y / Z（mm）</span><output id="placementPosition" aria-live="off">—</output></div>
+    <div class="placement-inputs">
+      <label><span id="placementAngleLabel">水平旋转（°）</span><input id="placementAngle" type="number" step="any" inputmode="decimal" disabled></label>
+      <label>等比缩放（%）<input id="placementScale" type="number" step="any" inputmode="decimal" disabled></label>
+    </div>
+    <div class="placement-readout"><span>宽 × 深 × 高（mm）</span><output id="placementDimensions" aria-live="off">—</output></div>
+    <div class="placement-actions">
+      <button type="button" id="placementDuplicate" disabled>复制</button>
+      <button type="button" id="placementRotateStep" disabled>转 45°</button>
+      <button type="button" id="placementAsset" title="编辑资产默认尺寸、挂点与承载面" disabled>编辑资源</button>
+      <button type="button" id="placementRemove" disabled>删除</button>
+      <button type="button" id="placementConfirm" disabled>完成编辑</button>
+    </div>
+    <p id="placementFeedback" role="status" aria-live="polite"></p>
+  </section>
+</div>
+<span id="qrFront" hidden>标准正面</span><div id="reviewLabels" aria-label="场景待审核模型"></div><div id="sceneReviewCount" role="status"></div><div id="furnitureActions" class="furniture-actions" role="group" aria-label="家具操作" hidden>
+<div id="multiCount" role="status" hidden></div>
+<div class="action-row">
+<button id="rotate" class="furniture-action" aria-label="旋转45度" title="旋转45°"><span class="action-icon" aria-hidden="true">↻</span></button>
+<button id="move" class="furniture-action" aria-label="移动家具" aria-pressed="false" title="点击后拖动家具，也可按住此按钮拖动"><span class="action-icon" aria-hidden="true">✥</span></button>
+<button id="remove" class="furniture-action danger" aria-label="删除家具" title="删除家具"><span class="action-icon" aria-hidden="true">⌫</span></button>
+</div><div class="action-row">
+<button id="editAsset" class="furniture-action" aria-label="编辑家具" title="编辑尺寸、可摆放平面和中心点"><span class="action-icon" aria-hidden="true">✎</span></button>
+<button id="duplicate" class="furniture-action" aria-label="复制家具" title="复制后点击摆放位置"><span class="action-icon" aria-hidden="true">⧉</span></button>
+<button id="confirm" class="furniture-action confirm" aria-label="确定" title="保存并收起"><span class="action-icon" aria-hidden="true">✓</span></button>
+</div>
+<button id="explodeModule" type="button" hidden title="按当前摆放拆成独立家具，可撤销">炸开模块</button></div><button id="settingsButton" class="scene-settings-button" aria-label="场景设置" aria-expanded="false" aria-controls="sceneSettings" title="场景设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m9 3-.6 2.2-2 .9-2-.6-2 3.5 1.6 1.5v2.3L2.4 14l2 3.5 2-.6 2 .9L9 20h4l.6-2.2 2-.9 2 .6 2-3.5-1.6-1.2v-2.3L19.6 9l-2-3.5-2 .6-2-.9L13 3Z"/><circle cx="11" cy="11.5" r="3"/></svg></button>
+<div id="fenceJunction" class="fence-junction" hidden aria-hidden="true"></div>
+<button id="fenceOtherEnd" class="fence-extend fence-other-end" aria-label="切换围栏扩展端点" title="在这一端展开三个方向" hidden>↔</button>
+<button id="fenceLeft" class="fence-extend" aria-label="围栏左转扩展一段" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><span>+1</span></button>
+<button id="fenceRight" class="fence-extend" aria-label="围栏右转扩展一段" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><span>+1</span></button>
+<button id="stackAbove" class="stack-above" aria-label="叠放到下方物体顶部" title="叠放到下方物体包围盒顶部" hidden><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M32 5 59 37H5Z"/></svg></button>
+<div id="placementError" class="placement-error" role="status" aria-live="polite" hidden></div>
+<button id="fenceForward" class="fence-extend" aria-label="围栏直行扩展一段" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><span>+1</span></button>
+<section id="sceneSettings" class="scene-settings" aria-label="场景设置面板" hidden>
+<div class="settings-heading"><h2>场景设置</h2><button id="closeSettings" aria-label="关闭设置">×</button></div>
+<p id="serenityBaseInfo" class="settings-caption" hidden>林间湖岸底座 · 中央留白可自由布置。外围树林和湖岸为固定景观。<br><a href="https://github.com/SahilK-027/Elemental-Serenity" target="_blank" rel="noopener">Elemental Serenity · Sahil K · MIT</a></p>
+<div class="settings-switches"><label><input id="showLightHelpers" type="checkbox">显示灯光</label></div><p class="settings-caption">显示灯的位置、照射方向和范围，不改变实际光照。</p><p id="lightHelpersStatus" class="settings-caption" role="status" hidden></p>
+<div id="normalLightingControls"><h3>场景灯光 · Elemental 日间</h3>
+<p class="settings-caption">暖阳、冷色天空补光与柔和轮廓光。天空光同步控制环境补光，主光方向可自由调整。</p>
+<button id="resetSerenityLight" type="button">恢复房间自然光</button>
+<label class="settings-range"><span>天空光<output id="skyLightValue">0.65</output></span><input id="skyLight" type="range" min="0" max="2" step=".05" value=".65" aria-label="天空光强度"></label>
+<label class="settings-range"><span>主光源<output id="keyLightValue">3.20</output></span><input id="keyLight" type="range" min="0" max="6" step=".1" value="3.2" aria-label="主光源强度"></label>
+<label class="settings-range"><span>主光源 · 水平方向<output id="keyAzimuthValue">28°</output></span><input id="keyAzimuth" type="range" min="0" max="360" step="1" value="28" aria-label="主光源水平方向"></label>
+<label class="settings-range"><span>主光源 · 俯仰角<output id="keyElevationValue">50°</output></span><input id="keyElevation" type="range" min="0" max="90" step="1" value="50" aria-label="主光源俯仰角"></label>
+<p class="settings-caption">水平方向绕场景旋转；俯仰角 90° 为从正上方照下。</p>
+<button id="resetLightDirection" type="button">恢复默认方向</button>
+<label class="settings-range"><span>曝光<output id="exposureValue">1.75</output></span><input id="exposure" type="range" min=".3" max="2" step=".05" value="1.75" aria-label="曝光"></label>
+</div><h3>AO 环境遮蔽</h3><div class="settings-switches"><label><input id="aoEnabled" type="checkbox" checked>启用 AO</label></div>
+<label class="settings-range"><span>遮蔽强度<output id="aoIntensityValue">0.65</output></span><input id="aoIntensity" type="range" min="0" max="2" step=".05" value=".65" aria-label="AO 遮蔽强度"></label>
+<label class="settings-range"><span>遮蔽范围<output id="aoRadiusValue">250 mm</output></span><input id="aoRadius" type="range" min="50" max="800" step="25" value="250" aria-label="AO 遮蔽范围"></label>
+<label class="settings-range"><span>柔和程度<output id="aoSoftnessValue">4</output></span><input id="aoSoftness" type="range" min="1" max="8" step="1" value="4" aria-label="AO 柔和程度"></label>
+<button id="resetAO" type="button">恢复默认 AO</button><p class="settings-caption">加强墙角、接触处和缝隙的层次。范围越大，遮蔽越宽。</p>
+<h3>模型审核</h3><div class="settings-switches"><label><input id="showUnreviewed" type="checkbox">显示未审核模型</label></div><p id="reviewCounts" class="settings-caption" role="status"></p><p class="settings-caption">未审核模型可预览、摆放和编辑；编辑后“保存并返回”会审核通过对应 SKU。</p><h3>场景显示</h3><div class="settings-switches"><label><input id="showGrid" type="checkbox" checked>摆放时显示局部网格</label><label><input id="showWalls" type="checkbox" checked>显示墙面</label></div><label class="settings-snap">移动吸附<select id="snap"><option value=".15">150 mm 小格</option><option value=".3">300 mm 大格</option><option value="0">自由</option></select></label>
+<h3>性能与画质</h3><label class="settings-snap">渲染画质<select id="performanceQuality" aria-label="渲染画质"><option value="smooth" selected>流畅（推荐）</option><option value="balanced">均衡</option><option value="quality">高清</option></select></label><p class="settings-caption">调整画面精度、阴影和 AO。操作时优先保持流畅，停下后恢复完整效果。</p>
+<h3>实时统计</h3><p class="settings-caption">当前帧率：<strong id="frameRate">—</strong></p><dl class="scene-stats"><div><dt>面数<small>可见模型的三角面</small></dt><dd id="triangleCount">—</dd></div><div><dt>贴图数量<small>GPU 已加载，含环境和阴影</small></dt><dd id="textureCount">—</dd></div><div><dt>绘制次数<small>每帧 Draw Calls，含阴影</small></dt><dd id="drawCallCount">—</dd></div></dl>
+<p id="sceneCount" class="settings-caption">0 个家具</p><p id="message" role="status">正在接入《户型》中的预览…</p>
+</section></section>
+<aside id="qrPanel" aria-label="快速入库属性" hidden>
+<div class="qr-heading"><h2>快速入库</h2><button type="button" id="qrClose">返回布置</button></div>
+<select id="qrMobileQueue" aria-label="选择待审资产"></select>
+<div><strong id="qrName" class="qr-name"></strong><div id="qrReadout"></div></div>
+<section class="qr-section" id="qrMeasures"><h3>资产尺寸 · mm</h3><div class="qr-dimensions">
+<label>宽 X<input id="qrWidth" type="number" min="0.01" step="any"></label>
+<label>深 Z<input id="qrDepth" type="number" min="0.01" step="any"></label>
+<label>高 Y<input id="qrHeight" type="number" min="0.01" step="any"></label></div>
+<label><input id="qrUniform" type="checkbox" checked> 等比缩放</label></section>
+<section class="qr-section" id="qrOrientation"><h3>正面与贴面</h3><div id="qrFacing"></div>
+<div class="qr-buttons"><button type="button" id="qrQuarter">转 90°</button><button type="button" id="qrFlip">翻转 180°</button><button type="button" id="qrFace">将当前面设为正面</button></div>
+<div class="qr-buttons"><button type="button" id="qrAlign">重新贴面</button><span id="qrPlacement"></span></div></section>
+<section class="qr-section" id="qrSupport"><label><input id="qrGuides" type="checkbox"> 显示占格、挂点与承载面</label><div id="qrSurfaceCount"></div>
+<div class="qr-buttons"><button type="button" id="qrAdvanced">高级编辑</button></div></section>
+<details id="qrReference" hidden><summary>查看 SKU 参考图</summary><img id="qrReferenceImage" alt="当前家具的入库参考图" loading="lazy"></details>
+<p id="qrFeedback" role="status" aria-live="polite"></p>
+<div id="qrActions"><small id="qrScope">通过后全团队共享此资产的尺寸和正面。</small>
+<button type="button" id="qrApprove">通过并看下一件</button><div class="qr-buttons"><button type="button" id="qrSkip">跳过</button><button type="button" id="qrUndo">撤销修改</button><button type="button" id="qrReload" hidden>重读并保留草稿</button></div></div>
+</aside>
+</main>
+<dialog id="furnitureEditor" aria-label="家具编辑" style="position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;border:0;padding:0;margin:0"><iframe title="家具编辑" style="display:block;border:0;width:100%;height:100%"></iframe></dialog>
+<dialog id="itemDetail"><button id="closeItemDetail" aria-label="关闭小物详情">×</button><div id="itemDetailBody"></div></dialog><dialog id="houseDialog"><div class="dialog-head"><h2>选择户型</h2><button id="closeDialog">关闭</button></div><div id="houses"></div></dialog><iframe id="houseBridge" title="户型数据连接" hidden></iframe><script src="showroom-bootstrap.js"></script><script type="module" src="showroom.js"></script></body></html>

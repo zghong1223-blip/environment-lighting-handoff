@@ -1,3 +1,25 @@
+# 19 号夜读展厅 · 可运行场景
+
+这个分支提供「魔法新的」19 号房间、套装 2 的 Three.js r186 场景。布局含 80 个摆放实例，模型、材质、天空六面图和浏览器渲染模块随分支提供。
+
+## 在 Mac 上打开
+
+```sh
+git clone --depth 1 --single-branch --branch scene/room-19 https://github.com/zghong1223-blip/environment-lighting-handoff.git room19-lighting
+cd room19-lighting
+python3 serve.py
+```
+
+服务启动后，在支持 WebGL 2 的浏览器打开 [19 号展厅](http://127.0.0.1:8765/)。首次打开会加载模型、编译着色器并采样室内探针。需要更换端口时可用 `python3 serve.py --port 8900`。服务只读取本地文件。
+
+## 修改灯光与复拍
+
+- 月光主灯在 `scene/showroom-lighting.js`，室内反弹探针在 `scene/showroom-room-bounce.mjs`，夜读模式的灯具参数在 `scene/night-reading-render.mjs`。
+- 要调整保存的套装配置，可编辑 `scene/api/data.json` 里「套装表」ID 2 的 `configsource`。19 号房间的摆放记录位于同一文件的「样板间表」。
+- 两个对照机位 `interior`、`textiles` 的相机位置、目标点、视场角、曝光和采样区域记录在 [baseline.json](evidence/baseline.json)。复拍时在静止机位等 `scene.userData.roomBounce` 为 `ready`，再按 1440 × 785 截取画布。
+- 该快照用于展厅观察、修改本地渲染源码和复拍。线上资产管理、共享表写入与其他房间未包含在此分支。
+
+
 # Environment lighting handoff
 
 A one-room WebGL study for a remote rendering review. Start with the two moonlight frames, then read the findings and proposed tests below. Everything needed to review the observations travels with this repository.

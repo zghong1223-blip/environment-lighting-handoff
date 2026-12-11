@@ -1,0 +1,60 @@
+{
+  "schema": "senbox-fixed-appearances/v1",
+  "presets": [
+    {
+      "id": "moss-courtyard-roof",
+      "name": "苔径小居 · 草庭套装",
+      "houseIds": [
+        "moss_lane"
+      ],
+      "icon": "/assets/moss-courtyard/icon.png",
+      "description": "圆润草地与花草屋顶，固定安装于苔径小居。",
+      "coveredLayerIds": [
+        "outdoor"
+      ],
+      "replacesArtIds": [
+        47
+      ],
+      "items": [
+        {
+          "artId": 48,
+          "position_m": [
+            2.25,
+            -0.38,
+            2.9999999999999996
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "levelId": "L1"
+        },
+        {
+          "artId": 47,
+          "position_m": [
+            1.8,
+            2.65,
+            1.5
+          ],
+          "rotation_deg": [
+            0,
+            270,
+            0
+          ],
+          "scale": [
+            5,
+            5,
+            5
+          ],
+          "levelId": "L1"
+        }
+      ]
+    }
+  ]
+}
